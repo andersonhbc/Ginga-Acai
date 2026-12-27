@@ -1,0 +1,26 @@
+/* History: scroll-drawn timeline and stats. */
+.history { background: var(--cream); }
+.timeline { position: relative; display: grid; gap: 2.5rem; padding-left: 2.4rem; }
+.timeline__item { position: relative; display: grid; gap: 1.2rem; align-items: center; }
+/* Timeline track with a fill driven by --p (0-1, set in js/pages/history.js) */
+.timeline::before, .timeline__fill { content: ''; position: absolute; left: 8px; top: 0; bottom: 0; width: 6px; border-radius: 6px; background: rgb(55 24 47 / .14); }
+.timeline__fill { background: var(--terracotta); transform: scaleY(var(--p, 0)); transform-origin: top; }
+.timeline__dot { position: absolute; left: calc(-2.4rem - 8px); top: -2px; width: 38px; height: 38px; fill: var(--cream); stroke: rgb(55 24 47 / .3); stroke-width: 3; transition: fill .5s, stroke .5s, rotate .9s var(--ease); }
+.timeline__item.is-passed .timeline__dot { fill: var(--terracotta); stroke: var(--terracotta); rotate: 180deg; }
+.timeline__empty { display: grid; place-items: center; aspect-ratio: 3 / 2; border: 2px dashed rgb(55 24 47 / .4); border-radius: var(--radius); }
+.timeline__item img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; border-radius: var(--radius); }
+.timeline__when { font-family: var(--font-hand); font-size: 1.6rem; line-height: 1.1; color: #8f4e32; }
+.timeline__title { margin: .3rem 0 .5rem; font-family: var(--font-display); font-size: clamp(1.8rem, 4vw, 2.7rem); line-height: 1; text-transform: uppercase; }
+.timeline__item p { max-width: 32em; }
+.stats { display: grid; grid-template-columns: auto auto; justify-content: space-between; gap: 1rem 2rem; margin-top: clamp(3rem, 8vw, 6rem); }
+.stat { display: flex; flex-direction: column; }
+.stat dd { font-family: var(--font-display); font-size: clamp(3rem, 12.5vw, 10rem); line-height: .95; text-transform: uppercase; font-variant-numeric: tabular-nums; }
+.stat dt { font-size: var(--text-lead); font-weight: 600; }
+.history__thanks { margin-top: 2.5rem; font-family: var(--font-hand); font-size: clamp(2rem, 6vw, 3.6rem); line-height: 1.1; color: #8f4e32; }
+@media (min-width: 760px) {
+  .timeline { gap: 4.5rem; padding-left: 0; }
+  .timeline::before, .timeline__fill { left: calc(50% - 3px); }
+  .timeline__item { grid-template-columns: 1fr 1fr; gap: 8rem; }
+  .timeline__item:nth-child(odd) > :is(img, .timeline__empty) { order: 2; }      /* alternate sides */
+  .timeline__dot { left: calc(50% - 22px); top: calc(50% - 22px); width: 44px; height: 44px; }
+}

@@ -1,0 +1,42 @@
+/* Team: truck hatch and flip cards. */
+.team { background: var(--mint); }
+.team__grid { display: grid; gap: 2rem; }
+@media (min-width: 760px) { .team__grid { grid-template-columns: 1.15fr 1fr; align-items: start; gap: 3rem; } }
+
+/* ---------- Truck hatch (.is-open on the button) ---------- */
+.truck-button { justify-self: center; width: clamp(280px, 37vw, 540px); -webkit-tap-highlight-color: transparent; transition: scale .3s var(--ease); }
+.truck-button:active { scale: .98; }
+.truck-button svg { width: 100%; height: auto; overflow: visible; }
+.truck-button text { font-family: var(--font-hand); }
+.truck__panel { fill: #5a1f38; transition: fill .3s .15s; }
+.truck__hatch { transform-origin: 170px 94px; transition: transform .9s var(--ease); }
+.truck__knock { fill: #ecdccd; font-size: 34px; transform-box: fill-box; transform-origin: center; animation: knock 4s ease-in-out infinite; transition: opacity .15s; }
+.truck-button:hover .truck__hatch { transform: scaleY(.94); }
+.crew { transform: translateY(100px); transition: transform .6s var(--ease); }
+.crew__arm { transform-origin: 150px 176px; }
+.truck__cup { transform: translateY(6px) scale(0); transform-origin: 248px 186px; transition: transform .4s var(--ease); }
+.truck__oi { transform: scale(0); transform-origin: 318px 84px; transition: transform .35s var(--ease); }
+.truck__oi text { fill: #37182f; font-size: 40px; }
+
+.truck-button.is-open .truck__hatch { transform: scaleY(-.42); }
+.truck-button.is-open .truck__panel { fill: #b46f50; }
+.truck-button.is-open .truck__knock { opacity: 0; }
+.truck-button.is-open .crew { transform: none; transition: transform .8s .3s cubic-bezier(.3, 1.5, .5, 1); }
+.truck-button.is-open .crew--b { transition-delay: .45s; }
+.truck-button.is-open .crew__arm { animation: wave .55s 1s ease-in-out 5 alternate; }
+.truck-button.is-open .truck__cup { transform: none; transition-delay: .8s; }
+.truck-button.is-open .truck__oi { transform: none; transition: transform .5s .85s cubic-bezier(.3, 1.6, .5, 1); }
+@keyframes wave { from { transform: rotate(-12deg); } to { transform: rotate(14deg); } }
+@keyframes knock { 0%, 78%, 100% { transform: none; } 82%, 90% { transform: rotate(-4deg) scale(1.06); } 86%, 94% { transform: rotate(3deg); } }
+@media (max-width: 699px) { .truck-button { order: -1; justify-self: start; width: min(100%, 340px); } .head--team { padding-bottom: 2rem; } }
+
+/* ---------- Polaroids: stacked front/back faces ---------- */
+.flip { display: block; width: 100%; padding: 0; text-align: left; perspective: 1400px; -webkit-tap-highlight-color: transparent; }
+.flip:nth-child(odd) { rotate: -1.5deg; } .flip:nth-child(even) { rotate: 1.5deg; }
+.flip__in { display: grid; transform-style: preserve-3d; transition: transform .9s var(--ease); }
+.flip[aria-pressed="true"] .flip__in { transform: rotateY(180deg); }
+.flip__side { grid-area: 1 / 1; padding: .9rem .9rem 1.2rem; border-radius: 8px; background: var(--paper); backface-visibility: hidden; -webkit-backface-visibility: hidden; box-shadow: 0 1.2rem 2.4rem -1rem rgb(38 15 32 / .45); }
+.flip__side img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 3px; }
+.flip__side--back { transform: rotateY(180deg); display: grid; align-content: center; justify-items: start; gap: .8rem; padding: 2rem; background: var(--cream); }
+.flip__hand { display: block; padding-top: .8rem; font-family: var(--font-hand); font-size: 1.7rem; line-height: 1.1; }
+@media (min-width: 760px) { .flip:nth-child(even) { margin-top: 5rem; } }

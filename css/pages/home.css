@@ -1,0 +1,63 @@
+/* Home: hero with spinning bowl and next-market banner. */
+
+/* ---------- Next-market banner ----------
+   Home fills the viewport: the hero flexes and the banner sits at the bottom.
+   100dvh tracks mobile browser UI (100vh fallback); --safe clears the iOS home indicator. */
+:root { --safe: env(safe-area-inset-bottom, 0px); --strip: calc(44px + var(--safe)); }
+main { display: flex; flex-direction: column; min-height: 100vh; min-height: 100dvh; padding-top: var(--header); background: var(--bg); }
+.next-stop { flex: none; display: flex; align-items: center; gap: .6rem; height: var(--strip); padding-bottom: var(--safe); padding-inline: max(var(--gutter), (100vw - 1320px) / 2 + var(--gutter)); background: var(--btn); color: var(--btn-text); font-size: 1rem; font-weight: 600; line-height: 1; text-decoration: none; white-space: nowrap; transition: background-color .6s; }
+.next-stop__icon { flex: none; width: 24px; height: 24px; fill: currentColor; animation: spin 14s linear infinite; }
+.next-stop__text--short { display: none; }
+.next-stop__count { margin-left: auto; font-family: var(--font-hand); font-size: 1.35rem; font-weight: 400; }
+.next-stop__arrow { flex: none; width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; transition: translate .3s var(--ease); }
+.next-stop:hover .next-stop__arrow { translate: 5px 0; }
+.next-stop:hover .next-stop__text { text-decoration: underline; text-underline-offset: .25em; }
+@media (max-width: 699px) {
+  .next-stop { gap: .5rem; font-size: clamp(.8rem, 3.7vw, .95rem); }
+  .next-stop__icon { width: 20px; height: 20px; }
+  .next-stop__text--long { display: none; }
+  .next-stop__text--short { display: inline; }
+  .next-stop__count { font-size: 1.15rem; }
+}
+
+/* ---------- Hero ----------
+   Stacked and centered on mobile; two columns from 900px. --bowl sets the bowl size. */
+.hero { --bowl: min(56vw, 27svh); position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: clamp(1.6rem, 5svh, 3.2rem); padding: calc(var(--bowl) * .2) var(--gutter) 2rem; text-align: center; flex: 1 0 auto; overflow: hidden; background: var(--bg); color: var(--text); transition: background-color .6s, color .6s; }
+.shape { position: absolute; max-width: none; aspect-ratio: 1; fill: var(--shape); transition: fill .6s; }
+.shape--spiral { width: 142%; left: 50%; top: 50%; translate: -50% -50%; }
+.shape--flower { display: none; }
+.stage { position: relative; flex: none; width: var(--bowl); aspect-ratio: 1; }
+.bowl { position: absolute; inset: 0; width: 100%; padding: 0; border: 0; border-radius: 50%; box-shadow: 0 .6rem 1rem rgb(38 15 32 / .22), 0 2.4rem 4rem rgb(38 15 32 / .42); cursor: grab; touch-action: pan-y; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; animation: bowl-in 1.2s var(--ease) backwards; }
+.bowl.is-held { cursor: grabbing; }
+.bowl:focus-visible { outline: 3px solid var(--text); outline-offset: 6px; }
+.bowl img { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; will-change: transform; transition: opacity .5s; }
+/* static highlight, does not rotate with the image */
+.bowl::after { content: ''; position: absolute; inset: 0; border-radius: 50%; pointer-events: none; background: radial-gradient(circle at 78% 88%, rgb(38 15 32 / .2), transparent 42%); }
+.star { position: absolute; width: 30%; aspect-ratio: 1; right: -4%; bottom: -5%; fill: var(--accent); transition: fill .6s; }
+
+.hero__content { position: relative; z-index: 2; pointer-events: none; }
+.hero__content a { pointer-events: auto; }
+.hero__logo { margin-inline: auto; width: min(82vw, 460px, 40svh); aspect-ratio: 2409 / 903; fill: currentColor; }
+.hero__headline { display: block; margin-top: .7rem; font-size: clamp(1.35rem, 1rem + 1.9vw, 2.7rem); font-weight: 600; line-height: 1.08; letter-spacing: -.015em; }
+.hero__intro { margin: .5rem auto 0; max-width: 30em; text-wrap: balance; }
+.hero__actions { display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem; margin-top: 1.2rem; }
+@media (max-width: 420px) { .hero__actions .button { padding-inline: 1rem; font-size: .95rem; } .hero__intro { font-size: 1rem; line-height: 1.4; } }
+@media (max-width: 899px) and (max-height: 720px) { .hero { --bowl: 26svh; gap: 1.3rem; } .hero__intro { display: none; } }
+
+@media (min-width: 900px) {
+  .hero { --bowl: min(39vw, 66svh, 760px); align-items: flex-start; padding: 0; text-align: left; min-height: 500px; }
+  .stage { position: absolute; left: 73%; top: 49%; translate: -50% -50%; }
+  .shape--spiral { width: 162%; }
+  .shape--flower { display: block; width: 44vw; left: -17vw; bottom: -24vw; }
+  .hero__content { width: 45%; padding: 0 0 2rem max(var(--gutter), (100vw - 1320px) / 2 + var(--gutter)); }
+  .hero__logo { margin-inline: 0; width: min(100%, 640px, 100svh); }
+  .hero__headline { max-width: 11em; margin-top: 1.4rem; }
+  .hero__intro { max-width: 22em; font-size: 1.15rem; margin: .8rem 0 0; text-wrap: wrap; }
+  .hero__actions { justify-content: flex-start; margin-top: 1.5rem; }
+}
+/* Hero CTAs */
+.hero .button span { display: inline-block; transition: scale .35s var(--ease); }
+.hero .button:is(:hover, :focus-visible) span { scale: 1.08; }
+.hero .button--lime, .hero .button--lime:hover { background: var(--btn); color: var(--btn-text); }
+.hero .button--outline { color: var(--text); }
+.hero .button--outline:hover { background: var(--text); color: var(--bg); border-color: var(--text); }

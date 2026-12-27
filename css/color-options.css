@@ -1,0 +1,24 @@
+/* Color preview toggle (temporary): option 1 = Lima (default), option 2 = Noite.
+   Remove this file, js/color-options.js and their <head> tags once a palette is chosen. */
+:root[data-color="2"] {
+  --bg: #37182f;
+  --shape: #4a2140;
+  --text: #ecdccd;
+  --btn: #d8dc9a;
+  --btn-text: #37182f;
+  --accent: #d8dc9a;
+}
+
+.color-options {
+  position: fixed; z-index: 40; left: 50%; bottom: calc(52px + env(safe-area-inset-bottom, 0px)); translate: -50% 0;
+  display: flex; gap: 3px; padding: 4px; border-radius: 99px;
+  background: #fff; box-shadow: 0 6px 22px rgb(38 15 32 / .3); white-space: nowrap;
+}
+.color-options button {
+  display: flex; align-items: center; gap: 7px; min-height: 32px; padding: 0 12px;
+  border-radius: 99px; color: #37182f; font-size: 14px; font-weight: 600;
+}
+.color-options button[aria-pressed="true"] { background: #37182f; color: #fff; }
+.color-options i { width: 16px; height: 16px; border-radius: 50%; border: 2px solid #fff; box-shadow: 0 0 0 1px #37182f; }
+.nav-open .color-options { display: none; }
+@media print { .color-options { display: none; } }

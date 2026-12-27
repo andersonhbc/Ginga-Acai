@@ -1,0 +1,48 @@
+/* ==========================================================================
+   Palette: swap the import below (lima.css, noite.css, praia.css)
+   ========================================================================== */
+@import url('palettes/lima.css');
+
+/* Design tokens: colors, type and spacing. Brand colors from @ginga_acai. */
+:root {
+  /* Brand colors */
+  --plum: #37182f;          /* logo background */
+  --plum-deep: #260f20;
+  --berry: #5a1f38;         /* truck outline */
+  --cream: #ecdccd;         /* logo cream */
+  --paper: #fff6ee;
+  --terracotta: #b46f50;    /* asterisk */
+  --olive: #4a4e33;         /* flower */
+  --sage: #94b594;          /* green squiggle */
+  --mint: #d3ecd3;
+  --sky: #8a9fd4;           /* blue spiral */
+  --lime: #d8dc9a;          /* truck side stripe */
+
+  /* Typography */
+  --font-display: 'Ginga Display', 'Arial Black', sans-serif;
+  --font-body: 'Archivo', 'Helvetica Neue', Arial, sans-serif;
+  --font-hand: 'Caveat Brush', cursive;
+
+  /* Fluid type scale */
+  --text-lead: clamp(1.15rem, 1rem + .7vw, 1.45rem);
+  --text-display: clamp(2.5rem, 1.5rem + 4.6vw, 5.25rem);
+
+  /* Spacing and radii */
+  --gutter: clamp(1.15rem, 4vw, 3.5rem);
+  --section: clamp(4.5rem, 10vw, 8.5rem);
+  --radius: 22px;
+  --radius-small: 12px;
+  --header: 76px;
+
+  /* Motion */
+  --ease: cubic-bezier(.2, .8, .2, 1);
+}
+
+/* Per-page hues via [data-hue]: --c is the surface, --on the foreground. */
+[data-hue="home"]      { --c: #fff6ee; --on: #37182f; }
+[data-hue="team"]      { --c: #b3c1e6; --on: #37182f; }
+[data-hue="acai"]      { --c: #7a2f56; --on: #fff6ee; }
+[data-hue="history"]   { --c: #ecdccd; --on: #37182f; }
+[data-hue="locations"] { --c: #94b594; --on: #37182f; }
+[data-hue="instagram"] { --c: #f1cd74; --on: #37182f; }
+[data-hue="contact"]   { --c: #4a4e33; --on: #fff6ee; }

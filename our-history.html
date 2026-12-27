@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Our History | Ginga Açaí</title>
+  <meta name="description" content="How Ginga Açaí went from a first Sunday at Cotters Market to all over Townsville.">
+  <!-- TODO: switch og:image to an absolute URL once the domain is live -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Our History | Ginga Açaí">
+  <meta property="og:description" content="How Ginga Açaí went from a first Sunday at Cotters Market to all over Townsville.">
+  <meta property="og:image" content="assets/img/share.jpg">
+  <link rel="icon" href="assets/logo/favicon.svg" type="image/svg+xml">
+
+  <!-- Styles: global first, page-specific last -->
+  <link rel="stylesheet" href="css/01-tokens.css">
+  <link rel="stylesheet" href="css/02-base.css">
+  <link rel="stylesheet" href="css/03-components.css">
+  <link rel="stylesheet" href="css/04-header.css">
+  <link rel="stylesheet" href="css/05-icons.css">
+  <link rel="stylesheet" href="css/06-page.css">
+  <link rel="stylesheet" href="css/07-footer.css">
+  <link rel="stylesheet" href="css/pages/history.css">
+  <link rel="stylesheet" href="css/08-motion.css">
+  <link rel="stylesheet" href="css/color-options.css"> <!-- color preview (temporary) -->
+
+  <!-- Flag JS support; content stays visible without it -->
+  <script>document.documentElement.classList.add('js')</script>
+  <script src="js/transition.js"></script>
+  <script src="js/color-options.js"></script> <!-- color preview (temporary) -->
+</head>
+<body>
+  <script src="js/sprite.js"></script>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- Header (shared across pages; aria-current marks the active page) -->
+  <header class="header" data-header>
+    <div class="header__bar">
+      <a class="header__logo" href="index.html" aria-label="Ginga Açaí, home">
+        <svg aria-hidden="true"><use href="#logo-word"/></svg>
+      </a>
+      <button class="burger" type="button" aria-expanded="false" aria-controls="nav" data-burger>
+        <span class="visually-hidden">Open navigation</span>
+        <span class="burger__line"></span><span class="burger__line"></span>
+      </button>
+      <nav class="nav" id="nav" aria-label="Main">
+        <ul class="nav__list">
+          <li class="nav__blob" data-blob aria-hidden="true"></li>
+          <li style="--i:0">
+            <a class="go" href="index.html" data-hue="home">
+              <svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><g class="truck"><path d="M5 12h33.5a4 4 0 0 1 3.7 2.5l3.5 8.7a4 4 0 0 1 .3 1.5V34a3 3 0 0 1-3 3H5a3 3 0 0 1-3-3V15a3 3 0 0 1 3-3z"/><path class="hole" d="M7 18h20v8.5H7z M35.5 16.5h2.2l3 7.5h-5.2z"/><path class="awning" d="M7 6h20l3 9a3.25 3.25 0 0 1-6.5 0a3.25 3.25 0 0 1-6.5 0a3.25 3.25 0 0 1-6.5 0a3.25 3.25 0 0 1-6.5 0z"/></g><g class="wheels"><circle cx="13" cy="38" r="6"/><circle cx="36" cy="38" r="6"/><circle class="hole" cx="13" cy="38" r="1.8"/><circle class="hole" cx="36" cy="38" r="1.8"/></g></svg>
+              <span>Home</span>
+            </a>
+          </li>
+          <li style="--i:1">
+            <a class="go" href="team.html" data-hue="team">
+              <svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><g class="face face--a"><circle cx="15" cy="19" r="12"/><path class="cut" d="M10 21c2 5 8 5 10 0M11 15v1M19 15v1"/></g><g class="face face--b"><circle cx="33" cy="31" r="12"/><path class="cut" d="M28 33c2 5 8 5 10 0M29 27v1M37 27v1"/></g></svg>
+              <span>Our Team</span>
+            </a>
+          </li>
+          <li style="--i:2">
+            <a class="go" href="what-is-acai.html" data-hue="acai">
+              <svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 16C22 6 32 2 43 4 41 13 34 18 24 16z"/><g class="berry b1"><circle cx="13" cy="23" r="9"/><path class="cut" d="M9 21c1-2 2-3 4-3"/></g><g class="berry b2"><circle cx="33" cy="26" r="9"/><path class="cut" d="M29 24c1-2 2-3 4-3"/></g><g class="berry b3"><circle cx="21" cy="38" r="9"/><path class="cut" d="M17 36c1-2 2-3 4-3"/></g></svg>
+              <span>What is Açaí?</span>
+            </a>
+          </li>
+          <li style="--i:3">
+            <a class="go" href="our-history.html" data-hue="history" aria-current="page">
+              <svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21"/><path class="cut hand hand--h" d="M24 24l7 5"/><path class="cut hand hand--m" d="M24 24V11"/></svg>
+              <span>Our History</span>
+            </a>
+          </li>
+          <li style="--i:4">
+            <a class="go" href="locations.html" data-hue="locations">
+              <svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><ellipse class="shadow" cx="24" cy="43" rx="9" ry="3" opacity=".35"/><g class="pin"><path d="M24 42C14 31 8 25 8 17a16 16 0 0 1 32 0c0 8-6 14-16 25z"/><circle class="hole" cx="24" cy="17" r="6.5"/></g></svg>
+              <span>Locations</span>
+            </a>
+          </li>
+          <li style="--i:5">
+            <a class="go" href="instagram.html" data-hue="instagram">
+              <svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><rect x="4" y="4" width="40" height="40" rx="12"/><g class="lens"><circle class="cut" cx="24" cy="25" r="8.5"/></g><circle class="hole flash" cx="35" cy="13" r="3"/></svg>
+              <span>Instagram</span>
+            </a>
+          </li>
+          <li style="--i:6">
+            <a class="go" href="contact.html" data-hue="contact">
+              <svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><g class="bubble"><path d="M12 5h24a8 8 0 0 1 8 8v13a8 8 0 0 1-8 8H24L13 44V34h-1a8 8 0 0 1-8-8V13a8 8 0 0 1 8-8z"/><g class="hole dots"><circle cx="14.5" cy="20" r="3"/><circle cx="24" cy="20" r="3"/><circle cx="33.5" cy="20" r="3"/></g></g></svg>
+              <span>Contact</span>
+            </a>
+          </li>
+        </ul>
+        <a class="button nav__cta" href="locations.html" data-directions>Get directions</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- Page header -->
+    <header class="head head--history">
+      <svg class="head__shape" aria-hidden="true"><use href="#logo-mark"/></svg>
+      <div class="wrap">
+        <div>
+          <h1 class="head__title">Life is short. Open a food truck.</h1>
+          <p class="head__lead">So we did.</p>
+        </div>
+        <button class="head__button go" type="button" data-hue="history" data-play aria-label="Play the icon animation">
+          <svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21"/><path class="cut hand hand--h" d="M24 24l7 5"/><path class="cut hand hand--m" d="M24 24V11"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Timeline: rendered by js/pages/history.js -->
+    <section class="section history">
+      <div class="wrap">
+        <ol class="timeline" data-history></ol>
+        <dl class="stats" data-stats></dl>
+        <p class="history__thanks">Muito obrigado, Townsville!</p>
+      </div>
+    </section>
+
+    <!-- Next page link -->
+    <a class="next go" href="locations.html" data-hue="locations">
+      <div class="wrap">
+        <span><small>Next</small><strong>Locations</strong></span>
+        <svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><ellipse class="shadow" cx="24" cy="43" rx="9" ry="3" opacity=".35"/><g class="pin"><path d="M24 42C14 31 8 25 8 17a16 16 0 0 1 32 0c0 8-6 14-16 25z"/><circle class="hole" cx="24" cy="17" r="6.5"/></g></svg>
+      </div>
+    </a>
+  </main>
+
+  <!-- Footer (shared; populated from js/data/business.js) -->
+  <footer class="footer">
+    <div class="wrap footer__grid">
+      <div class="footer__lead">
+        <h2 class="display">See you on Sunday?</h2>
+        <div class="footer__actions">
+          <a class="button button--lime" href="contact.html">Contact us</a>
+          <a class="button button--outline" data-instagram-link href="https://www.instagram.com/ginga_acai/">Instagram</a>
+        </div>
+      </div>
+      <div><h3>Find us</h3><div data-footer-location></div></div>
+      <div><h3>Contact</h3><div data-footer-contact></div></div>
+      <nav aria-label="Footer">
+        <h3>Explore</h3>
+        <ul class="footer__links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="team.html">Our Team</a></li>
+          <li><a href="what-is-acai.html">What is Açaí?</a></li>
+          <li><a href="our-history.html">Our History</a></li>
+          <li><a href="locations.html">Locations</a></li>
+          <li><a href="instagram.html">Instagram</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+    <svg class="footer__logo" aria-hidden="true"><use href="#logo-word"/></svg>
+    <p class="wrap footer__legal">© <span data-year>2026</span> Ginga Açaí, Townsville QLD</p>
+  </footer>
+
+  <!-- Scripts: data, modules, then main.js -->
+  <script src="js/data/business.js" defer></script>
+  <script src="js/data/people.js" defer></script>
+  <script src="js/utils.js" defer></script>
+  <script src="js/business-info.js" defer></script>
+  <script src="js/navigation.js" defer></script>
+  <script src="js/motion.js" defer></script>
+  <script src="js/pages/history.js" defer></script>
+  <script src="js/main.js" defer></script>
+</body>
+</html>

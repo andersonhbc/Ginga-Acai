@@ -1,0 +1,39 @@
+/* ==========================================================================
+   Nav icons
+   Inline SVGs with animated parts (.truck, .berry, .pin...), triggered on
+   hover/focus/tap of the parent .go. --hole sets the cut-out color.
+   ========================================================================== */
+.ico { display: block; width: 24px; height: 24px; fill: currentColor; overflow: visible; flex: none; }
+.ico .hole { fill: var(--hole); }
+.ico .cut { fill: none; stroke: var(--hole); stroke-width: 3.5; stroke-linecap: round; stroke-linejoin: round; }
+/* Food truck: awning and wheels get a background-colored stroke to separate them from the body */
+.ico .awning, .ico .wheels circle:not(.hole) { stroke: var(--hole); stroke-width: 2.5; stroke-linejoin: round; paint-order: stroke; }
+.ico g, .ico path, .ico circle, .ico ellipse { transform-box: view-box; }
+.ico .wheels circle, .ico .wheels .cut { transform-box: fill-box; transform-origin: center; }
+
+@keyframes i-drive { 0%, 100% { transform: none; } 25% { transform: translateY(-3px) rotate(-3deg); } 60% { transform: translateY(1px) rotate(2deg); } }
+@keyframes i-flap  { 0%, 100% { transform: none; } 30% { transform: scaleY(.55); } 65% { transform: scaleY(1.15); } }
+@keyframes i-nod   { 0%, 100% { transform: none; } 40% { transform: translateY(-5px) rotate(-12deg); } }
+@keyframes i-hop   { 0%, 100% { transform: none; } 45% { transform: translateY(-9px); } 75% { transform: translateY(1px); } }
+@keyframes i-near  { 45% { transform: scale(.55); } }
+@keyframes i-back  { to { transform: rotate(-360deg); } }
+@keyframes i-snap  { 40% { transform: scale(.45); } 70% { transform: scale(1.12); } }
+@keyframes i-flash { 40% { transform: scale(2.4); } }
+@keyframes i-type  { 0%, 60%, 100% { transform: none; } 30% { transform: translateY(-5px); } }
+
+.go:is(:hover, :focus-visible, .is-playing) .ico {
+  & .truck { animation: i-drive .7s ease-in-out; transform-origin: 24px 34px; }
+  & .awning { animation: i-flap .6s .1s ease-in-out; transform-origin: 17px 6px; }
+  & .face { animation: i-nod .6s ease-in-out; transform-origin: 15px 30px; }
+  & .face--b { animation-delay: .18s; transform-origin: 33px 42px; }
+  & .berry { animation: i-hop .6s ease-in-out; }
+  & .b2 { animation-delay: .1s; } & .b3 { animation-delay: .2s; }
+  & .hand { animation: i-back 1s var(--ease); transform-origin: 24px 24px; }
+  & .hand--h { animation-duration: 1.4s; }
+  & .pin { animation: i-hop .65s ease-in-out; }
+  & .shadow { animation: i-near .65s ease-in-out; transform-origin: 24px 43px; }
+  & .lens { animation: i-snap .55s ease-in-out; transform-origin: 24px 25px; }
+  & .flash { animation: i-flash .55s ease-in-out; transform-origin: 35px 13px; }
+  & .dots circle { animation: i-type .7s ease-in-out; }
+  & .dots circle:nth-child(2) { animation-delay: .12s; } & .dots circle:nth-child(3) { animation-delay: .24s; }
+}

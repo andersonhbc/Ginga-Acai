@@ -1,0 +1,13 @@
+/* Contact: Instagram message composer and other channels. */
+.talk { display: grid; gap: 2.5rem; }
+.talk__form { padding: clamp(1.3rem, 4vw, 2.6rem); border-radius: 28px; background: var(--plum); color: var(--paper); }
+.talk__form legend, .talk h2 { font-size: clamp(1.6rem, 3vw, 2.3rem); font-weight: 600; line-height: 1.1; letter-spacing: -.02em; }
+.talk__form .chips { margin: 1.1rem 0; }
+.talk__form .chip span { border-color: rgb(255 246 238 / .45); }
+.talk__form .chip :checked + span { background: var(--lime); border-color: var(--lime); color: var(--plum); }
+.talk__form textarea { display: block; width: 100%; min-height: 14rem; margin: .5rem 0 1rem; padding: 1.1rem 1.2rem; border: 0; border-radius: 18px 18px 18px 4px; font: inherit; line-height: 1.5; color: var(--plum); background: var(--paper); resize: vertical; }
+.talk__row { display: flex; flex-wrap: wrap; align-items: center; gap: .8rem 1.2rem; }
+.talk__info { display: grid; align-content: start; }
+.talk__info > div { padding: 1.1rem 0; border-bottom: 1.5px solid rgb(55 24 47 / .2); }
+.talk__info dt { font-size: .95rem; } .talk__info dd { font-size: 1.25rem; font-weight: 600; line-height: 1.35; }
+@media (min-width: 900px) { .talk { grid-template-columns: 1.25fr 1fr; gap: 5rem; } }

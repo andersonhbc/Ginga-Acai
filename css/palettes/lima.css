@@ -1,0 +1,9 @@
+/* Palette: Lima (default) */
+:root {
+  --bg: #d8dc9a;        /* hero and page header background */
+  --shape: #c9cf80;     /* tonal background shape */
+  --text: #37182f;      /* foreground text and logo */
+  --btn: #37182f;       /* primary button */
+  --btn-text: #fff6ee;
+  --accent: #b46f50;    /* hero asterisk */
+}

@@ -1,0 +1,38 @@
+/* Components */
+.wrap { width: 100%; max-width: 1320px; margin-inline: auto; padding-inline: var(--gutter); }
+.section { padding-block: var(--section); position: relative; }
+.section__head { max-width: 900px; margin-bottom: clamp(2rem, 5vw, 4rem); }
+
+.display { font-family: var(--font-display); font-size: var(--text-display); line-height: .98; text-transform: uppercase; }
+.lead { font-size: var(--text-lead); line-height: 1.4; max-width: 34em; }
+.section__head .lead { margin-top: 1rem; }
+
+/* Buttons: .button base, .button--{color} modifiers */
+.button {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 52px; padding: .8rem 1.6rem;
+  border: 2px solid transparent; border-radius: 999px;
+  font-weight: 650; line-height: 1.1; text-decoration: none; white-space: nowrap;
+  transition: background-color .25s, color .25s, scale .15s;
+}
+.button:active { scale: .97; }
+.button--lime { background: var(--lime); color: var(--plum); }
+.button--lime:hover { background: var(--mint); }
+.button--plum { background: var(--plum); color: var(--cream); }
+.button--plum:hover { background: var(--berry); }
+.button--cream { background: var(--cream); color: var(--plum); }
+.button--outline { border-color: currentColor; color: var(--cream); }
+.button--outline:hover { background: var(--cream); color: var(--plum); border-color: var(--cream); }
+
+.round-button { width: 52px; height: 52px; border-radius: 50%; border: 2px solid currentColor; font-size: 1.3rem; line-height: 1; transition: background-color .25s, color .25s; }
+.round-button:hover { background: var(--plum); color: var(--cream); }
+
+/* Placeholder tag for content pending confirmation */
+.todo { display: inline-block; padding: .15em .6em; border: 1.5px dashed currentColor; border-radius: 8px; font-family: var(--font-body); font-size: .85rem; line-height: 1.4; opacity: .8; }
+
+/* Pill choices (radio/checkbox underneath) */
+.chips { display: flex; flex-wrap: wrap; gap: .45rem; }
+.chip { position: relative; }
+.chip input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+.chip span { display: block; padding: .6rem .95rem; border: 1.5px solid currentColor; border-radius: 999px; font-size: .95rem; line-height: 1.2; transition: background-color .2s; }
+.chip :focus-visible + span { outline: 3px solid var(--sky); outline-offset: 2px; }

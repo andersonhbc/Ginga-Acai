@@ -1,0 +1,26 @@
+/* What is açaí: speaking syllables, origin story and steps. */
+.acai { background: var(--plum); color: var(--cream); overflow: hidden; }
+.acai__question { font-size: clamp(1.6rem, 4vw, 2.6rem); font-weight: 600; letter-spacing: -.02em; }
+.syllables { display: grid; margin: 1rem 0 .6rem; font-family: var(--font-display); font-size: clamp(5.6rem, 25.5vw, 17rem); line-height: .86; text-transform: uppercase; text-align: left; }
+.syllables span { transition: translate .4s var(--ease); }
+.syllables:hover span:nth-child(odd) { translate: 3% 0; }
+.syllables:hover span:nth-child(even) { translate: -1.5% 0; }
+.syllables.is-playing span { color: var(--accent); animation: bounce .5s var(--ease); }
+.syllables.is-playing span:nth-child(2) { animation-delay: .25s; }
+.syllables.is-playing span:nth-child(3) { animation-delay: .5s; }
+.acai__hint { font-family: var(--font-hand); font-size: 1.5rem; }
+.acai__story { display: grid; gap: 2rem; align-items: center; }
+.acai__photo { border-radius: 90px 24px 90px 24px; width: 100%; }
+.acai__text { display: grid; gap: 1rem; max-width: 34rem; }
+.acai__steps { display: grid; gap: 2rem; margin-top: clamp(3rem, 7vw, 5rem); }
+.acai__steps svg { width: 58px; height: 58px; fill: currentColor; color: var(--terracotta); margin-bottom: .8rem; }
+.acai__steps li:nth-child(2) svg { color: var(--sage); }
+.acai__steps li:nth-child(3) svg { color: var(--lime); }
+.acai__steps h3 { font-family: var(--font-display); font-size: 1.8rem; line-height: 1; text-transform: uppercase; margin-bottom: .5rem; }
+@media (min-width: 800px) {
+  .syllables { display: flex; gap: 0 .22em; font-size: clamp(5rem, 10.6vw, 9.6rem); }
+  .acai__story { grid-template-columns: 1.15fr 1fr; gap: 4rem; }
+  .acai__steps { grid-template-columns: repeat(3, 1fr); gap: 3rem; }
+}
+
+@media (max-width: 699px) { .head--acai .head__button { position: absolute; right: var(--gutter); top: 4.4rem; } }
